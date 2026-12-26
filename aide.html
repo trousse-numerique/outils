@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aide — Boîte à outils – version élèves</title>
+<style>
+:root{--ink:#1d2433;--muted:#6b7385;--line:#d9dde5;--acc:#2563eb;--bg:#f3f4f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;z-index:5;background:#1d2433;color:#fff;display:flex;gap:14px;align-items:center;padding:10px 20px}
+header h1{font-size:17px;margin:0;white-space:nowrap}
+header input{flex:1;max-width:420px;padding:8px 12px;border-radius:8px;border:0;font:inherit}
+#count{font-size:13px;color:#c9cfdb}
+.wrap{display:grid;grid-template-columns:240px 1fr;gap:26px;max-width:1100px;margin:0 auto;padding:22px 20px 60px}
+nav{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:14.5px}
+nav b{display:block;margin:14px 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+nav b:first-child{margin-top:0}
+nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav a:hover{background:#e4e8f0}
+nav a.on{background:#e4e8f0;font-weight:600}
+nav .sub{display:none;margin:0 0 6px 14px;border-left:2px solid #d5dbe6;font-size:13px}nav .sub.on{display:block}nav .sub a{padding:3px 8px;color:#475569}
+main section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 24px 14px;margin-bottom:18px}
+main h2{font-size:21px;margin:18px 0 6px}
+main h3{font-size:16px;margin:18px 0 4px;color:#334155}
+main p,main li{margin:6px 0}
+main ul,main ol{padding-left:22px}
+kbd{background:#eef0f4;border:1px solid #cdd3de;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:13px ui-monospace,Consolas,monospace}
+.astuce,.attention{border-radius:8px;padding:8px 12px;margin:10px 0}
+.astuce{background:#e8f6ee;border:1px solid #bfe3cd}
+.attention{background:#fdf1e3;border:1px solid #f0cf9f}
+.astuce::before{content:"Astuce : ";font-weight:700}.attention::before{content:"Attention : ";font-weight:700}
+mark{background:#fde68a}
+.hide{display:none}
+#none{display:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+footer{color:var(--muted);font-size:13px;text-align:center;padding-bottom:30px}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none}}
+@media print{header,nav{display:none}.wrap{display:block}main section{break-inside:avoid;border:0}}
+</style></head><body>
+<header><h1>Aide — Boîte à outils – version élèves</h1><input id="q" type="search" placeholder="Rechercher (ex. surligner, tableau, carte mentale…)" aria-label="Rechercher dans l'aide"><span id="count"></span></header>
+<div class="wrap">
+<nav>
+  <b>Pour commencer</b>
+  <a href="#demarrer">Démarrer</a>
+  <a href="#fichiers">Ouvrir et enregistrer</a>
+  <a href="#biblio">Retrouver ses schémas</a>
+  <a href="#cote">Deux outils côte à côte</a>
+  <b>Outils</b>
+  <a href="#texte">Traitement de texte</a>
+  <a href="#pdf">Lecteur PDF</a>
+  <a href="#atelier">Atelier PDF</a>
+  <a href="#ppt">Lecteur PowerPoint</a>
+  <a href="#media">Lecteur vidéo et audio</a>
+  <a href="#image">Éditeur d'images</a>
+  <a href="#schema">Schémas et cartes mentales</a>
+  <b>Autres</b>
+  <a href="#sauvegarde">Sauvegarde</a>
+  <a href="#faq">Questions fréquentes</a>
+</nav>
+<main>
+
+<section id="demarrer">
+<h2>Démarrer</h2>
+<p>La Boîte à outils réunit sept outils dans une seule page. Une fois installée, elle fonctionne <b>sans Internet</b>.</p>
+<ul>
+<li>Sur la page d'accueil, la colonne de gauche liste les outils. Un clic ouvre l'outil <b>dans un nouvel onglet</b>, en haut de la fenêtre.</li>
+<li>Tu peux ouvrir plusieurs outils en même temps. La croix ✕ d'un onglet le ferme ; tu es prévenu si un document n'est pas enregistré.</li>
+<li>À droite, « Mes fichiers » permet d'ouvrir un dossier ou des fichiers, qui s'ouvrent dans le bon outil.</li>
+</ul>
+<p class="astuce">Le point « ● » devant le nom d'un onglet signale des modifications non enregistrées.</p>
+</section>
+
+<section id="fichiers">
+<h2>Ouvrir et enregistrer des fichiers</h2>
+<h3>Ouvrir</h3>
+<ul>
+<li><b>Ouvrir un dossier</b> (page d'accueil) : choisis par exemple Téléchargements ou une clé USB. Un clic sur un fichier l'ouvre dans l'outil adapté. La zone « Filtrer » cherche un nom de fichier.</li>
+<li><b>Ouvrir des fichiers</b> : choisis un ou plusieurs fichiers. Tu peux aussi les faire glisser sur la page d'accueil.</li>
+<li>Chaque outil a aussi son bouton <b>Ouvrir</b> (ou <kbd>Ctrl</kbd>+<kbd>O</kbd>).</li>
+</ul>
+<h3>Enregistrer</h3>
+<ul>
+<li>Utilise le bouton <b>Enregistrer</b> de l'outil ou <kbd>Ctrl</kbd>+<kbd>S</kbd>, puis choisis où placer le fichier.</li>
+<li>Donne un nom clair à ton fichier, par exemple « PSE - exposé bruit ».</li>
+</ul>
+<p class="attention">Sur un ordinateur partagé, enregistre toujours ton travail <b>dans un fichier</b> (clé USB, espace personnel) : ce qui reste dans le navigateur peut être effacé ou vu par la personne suivante.</p>
+</section>
+
+<section id="biblio">
+<h2>Retrouver ses schémas</h2>
+<p>Dans <b>Schémas et cartes mentales</b>, tout ce que tu crées est conservé automatiquement. Le bouton <b>« Mes schémas »</b> ouvre la liste.</p>
+<ul>
+<li><b>Ouvrir</b> reprend un schéma ; <b>Dupliquer</b> en fait une copie ; <b>Supprimer</b> demande de cliquer une seconde fois pour confirmer.</li>
+<li><b>Nouveau</b> commence un schéma vierge : le précédent reste dans la liste.</li>
+<li><b>Enregistrer</b> crée un fichier, à copier sur une clé ou à partager. <b>Ouvrir…</b> recharge ce fichier.</li>
+</ul>
+<p class="attention">La liste est propre à cet ordinateur et à ce navigateur. Sur un ordinateur partagé, enregistre ton schéma dans un fichier, puis supprime-le de la liste.</p>
+</section>
+
+<section id="cote">
+<h2>Deux outils côte à côte</h2>
+<p>Quand deux onglets ou plus sont ouverts, le bouton <b>⫼ Côte à côte</b> (en haut à droite) affiche deux outils moitié-moitié : par exemple un PDF à gauche et ton traitement de texte à droite. Si plus de deux onglets sont ouverts, un petit menu te demande lesquels afficher. Le bouton devient « ✕ Fin du côte à côte » pour revenir à l'affichage normal.</p>
+</section>
+
+<section id="texte">
+<h2>Traitement de texte</h2>
+<p>Un traitement de texte qui ouvre et enregistre les fichiers Word (<b>.docx</b>), et aussi .odt, .html, .txt et .md. La barre du haut est organisée en onglets : <b>Fichier, Accueil, Insertion, Mise en page, Outils, Accessibilité</b>, plus un onglet <b>Tableau</b> qui apparaît quand le curseur est dans un tableau. Le bouton <b>Format ▸</b> ouvre un panneau latéral avec des valeurs exactes en centimètres (paragraphe, tableau, image, page).</p>
+
+<h3>Fichier</h3>
+<ul>
+<li><b>Nouveau ▾</b> : document vierge ou modèle de courrier.</li>
+<li><b>Enregistrer</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) enregistre en .docx. <b>Enregistrer sous ▾</b> propose Word (.docx), LibreOffice (.odt), PDF (via l'impression), page web (.html) et texte brut (.txt).</li>
+<li><b>Imprimer / PDF</b> (<kbd>Ctrl</kbd>+<kbd>P</kbd>) : pour créer un PDF, choisis « Enregistrer au format PDF » comme imprimante.</li>
+<li><b>Renommer</b> change le nom du document.</li>
+</ul>
+
+<h3>Accueil (mise en forme)</h3>
+<ul>
+<li>Styles et police, taille <b>A+ / A−</b> (<kbd>Ctrl</kbd>+<kbd>]</kbd> / <kbd>Ctrl</kbd>+<kbd>[</kbd>), gras <kbd>Ctrl</kbd>+<kbd>B</kbd>, italique <kbd>Ctrl</kbd>+<kbd>I</kbd>, souligné <kbd>Ctrl</kbd>+<kbd>U</kbd>, barré, exposant, indice, couleur du texte, surlignage, effacer la mise en forme.</li>
+<li><b>Reproduire la mise en forme</b> : un clic pour une fois, double-clic pour plusieurs fois.</li>
+<li>Puces, numérotation, retraits (<kbd>Tab</kbd> / <kbd>Maj</kbd>+<kbd>Tab</kbd>), alignements (<kbd>Ctrl</kbd>+<kbd>L</kbd>, <kbd>E</kbd>, <kbd>R</kbd>, <kbd>J</kbd>), interligne et espacement, fenêtre <b>Paragraphe…</b>.</li>
+<li><b>Appliquer un style</b> : place le curseur dans le paragraphe (ou sélectionne le texte) puis choisis le style dans le menu des styles. « Modifier les styles… » permet de personnaliser les styles.</li>
+</ul>
+
+<h3>Insertion</h3>
+<ul>
+<li>Tableau ▾, Image, Lien (<kbd>Ctrl</kbd>+<kbd>K</kbd>), Saut de page (<kbd>Ctrl</kbd>+<kbd>Entrée</kbd>), Ligne, <b>Lignes d'écriture</b>, Caractères spéciaux, Date, Case à cocher (un clic pour cocher).</li>
+<li><b>Table des matières</b>, <b>Équation</b> (fractions, puissances, racines, symboles ; double-clic sur une équation pour la modifier), <b>Note de bas de page</b>, <b>Légende</b> numérotée avec renvoi, <b>Date auto</b> (se met à jour à l'ouverture, l'enregistrement et l'impression).</li>
+</ul>
+
+<h3>Mise en page</h3>
+<ul>
+<li>Taille de page, Orientation, Marges.</li>
+<li><b>En-tête et pied de page</b> : trois zones (gauche, centre, droite), première page différente, pages paires et impaires différentes, logo, numéros de page.</li>
+<li>Quadrillage : affiche les bordures des tableaux sans bordure.</li>
+</ul>
+
+<h3>Outils</h3>
+<ul>
+<li><b>Rechercher / remplacer</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd>), <b>Statistiques</b> (mots, temps de lecture, lisibilité, mots fréquents), <b>Plan du document</b>.</li>
+<li><b>Typographie française</b> : espaces insécables avant « ; : ! ? », guillemets « » et apostrophe typographique.</li>
+<li><b>Casse</b> : MAJUSCULES, minuscules, Majuscule En Début De Mot, Majuscule en début de phrase.</li>
+</ul>
+
+<h3>Accessibilité (pour lire plus facilement, DYS, etc.)</h3>
+<ul>
+<li><b>Lire à voix haute</b> : lit le document (ou la sélection) mot par mot ; la vitesse se règle (Lent, Posé, Normal, Rapide).</li>
+<li><b>Règle de lecture</b> : une bande qui suit la souris ; la flèche à côté règle la hauteur (1 à 3 lignes) ou choisit un <b>masque</b>, qui cache le reste du texte.</li>
+<li><b>Fond</b> : couleur du papier <i>à l'écran seulement</i> (pas à l'impression).</li>
+<li><b>Adapter pour DYS</b> : police, taille, interligne et espacement adaptés.</li>
+<li><b>Couleurs ▾</b> : syllabes en couleurs (repérage approximatif) ou lettres b, d, p, q en couleurs.</li>
+<li><b>Dictée vocale</b> : tu dictes au micro. <b>Nécessite une connexion Internet.</b></li>
+<li><b>Orthographe</b>, <b>Accessibilité</b> (contrôle : images sans description, titres, contrastes, taille de caractères, justification…) et <b>Lisibilité</b> (indice de lisibilité, phrases et mots trop longs).</li>
+</ul>
+
+<h3>Tableaux</h3>
+<p>L'onglet <b>Tableau</b> apparaît quand le curseur est dans un tableau.</p>
+<ul>
+<li>Ajouter une ligne ou une colonne de chaque côté, en supprimer, supprimer le tableau. <kbd>Tab</kbd> passe à la case suivante.</li>
+<li><b>Fusionner →</b> et <b>Fusionner ↓</b> réunissent des cases ; <b>Fractionner</b> les sépare.</li>
+<li><b>Trame</b> (couleur de fond), <b>Bordures</b>, <b>Alignement vertical</b>, <b>Colonnes égales</b> et <b>Style</b>. Fais glisser les bords pour changer la taille des cases.</li>
+<li><b>Trier</b> selon la colonne où se trouve le curseur, avec ou sans ligne d'en-tête.</li>
+<li><b>Formule…</b> : somme, moyenne, minimum, maximum ou nombre de valeurs. <b>Recalculer</b> met les résultats à jour.</li>
+</ul>
+
+<p class="attention">La mise en page à l'écran est calculée par le navigateur : elle n'est jamais exactement identique à celle de Word. Les sauts de section d'un fichier Word sont convertis en sauts de page. Les formules de tableau sont enregistrées en .docx comme du texte fixe. Les commentaires et le suivi des modifications ne sont pas gérés.</p>
+<h3>Raccourcis utiles</h3>
+<ul>
+<li><kbd>Ctrl</kbd>+<kbd>O</kbd> ouvrir, <kbd>Ctrl</kbd>+<kbd>S</kbd> enregistrer, <kbd>Ctrl</kbd>+<kbd>P</kbd> imprimer, <kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd> annuler / rétablir.</li>
+<li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> à <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>4</kbd> : titres 1 à 4. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>0</kbd> : texte normal.</li>
+<li><kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Espace</kbd> : espace insécable. <kbd>Ctrl</kbd>+<kbd>Entrée</kbd> : saut de page.</li>
+<li><kbd>Ctrl</kbd>+<kbd>=</kbd> : indice. <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>=</kbd> : exposant.</li>
+</ul>
+<h3>Documents venant de Word</h3>
+<ul>
+<li>Les images, zones de texte et formes placées librement dans Word restent à leur place, avec le texte autour. Pour les déplacer, les redimensionner ou changer leur aspect, voir « Images et objets » ci-dessous.</li>
+<li>À l'enregistrement en .docx, ces objets sont réécrits tels que Word les avait créés, ainsi que le numéro de page encadré.</li>
+<li>L'affichage est très proche de Word, sans être toujours identique : les documents complexes (colonnes, SmartArt, graphiques Word) peuvent encore différer. Pour un document important, garde l'original et utilise « Enregistrer sous… ».</li>
+</ul>
+<h3>Images et objets : taille, position, habillage</h3>
+<ul>
+<li><b>Sélectionner</b> : clique sur l'image ou la forme. Pour une zone de texte, clique sur son <b>bord</b> (un clic à l'intérieur permet d'écrire). <kbd>Maj</kbd>+clic ajoute un objet à la sélection, par exemple un QR code et son cadre.</li>
+<li><b>Redimensionner</b> : les poignées des coins gardent les proportions d'une image, celles des côtés l'étirent. La taille s'affiche en cm. Pour une zone de texte, le coin change librement largeur et hauteur (<kbd>Maj</kbd> pour garder les proportions).</li>
+<li><b>Déplacer</b> : fais glisser l'objet, y compris vers une autre page. Des repères roses apparaissent quand il s'aligne avec une marge, le centre de la page ou un autre objet (<kbd>Alt</kbd> les désactive, <kbd>Maj</kbd> garde la direction). Les flèches du clavier le déplacent finement. Une image placée dans le texte passe automatiquement en habillage « Carré » quand tu la fais glisser.</li>
+<li><b>Pivoter</b> : poignée ronde au-dessus de l'objet (<kbd>Maj</kbd> : par pas de 15°), ou menu « Pivoter ».</li>
+<li><b>Habillage</b> : <i>Aligné sur le texte</i>, <i>Carré</i> (le texte passe autour), <i>Haut et bas</i>, <i>Devant le texte</i>, <i>Derrière le texte</i>. En « Carré », le texte passe d'un seul côté de l'objet, alors que Word peut le répartir des deux côtés.</li>
+<li><b>Aligner</b> et <b>Ordre</b> : par rapport aux marges pour un seul objet, entre eux si plusieurs sont sélectionnés (« Répartir » à partir de trois) ; premier plan ou arrière-plan.</li>
+<li><b>Format…</b> ouvre le panneau de droite : dimensions exactes, bordure, coins arrondis, fond, ombre, transparence, luminosité, contraste. « Retirer les effets » annule tout d'un coup.</li>
+<li>Tout est enregistré dans le .docx avec les réglages de Word. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule chaque action.</li>
+</ul>
+<h3>Ajouter une police</h3>
+<ul>
+<li>Menu des polices → <b>＋ Ajouter une police…</b>, puis choisis le fichier (.ttf, .otf, .woff2) ou l'archive .zip téléchargée. Les documents qui utilisent cette police s'affichent alors avec elle.</li>
+<li>La police reste dans ce navigateur, sur cet ordinateur : elle n'est ni publiée, ni incluse dans « Tout sauvegarder ». À refaire sur chaque ordinateur. Vérifie que sa licence te permet de l'utiliser.</li>
+<li>Sans la vraie police <b>Aptos</b> (celle de Word depuis 2023), une police de remplacement aux mêmes largeurs est utilisée : les lignes se coupent presque aux mêmes endroits. Elle est dérivée de Hanken Grotesk (© 2021 The Hanken Grotesk Project Authors, licence libre SIL OFL 1.1).</li>
+</ul>
+</section>
+
+<section id="pdf">
+<h2>Lecteur PDF</h2>
+<p>Lire, annoter, signer et fusionner des PDF. Les onglets du haut : <b>Accueil, Annoter, Texte, Pointeur</b>.</p>
+<h3>Accueil</h3>
+<ul>
+<li><b>Ouvrir</b>, <b>Ajouter</b> (ajoute à la fin les pages d'un autre PDF : fusion), <b>Enregistrer</b>, <b>Imprimer</b>.</li>
+<li>Zoom (<kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>Ctrl</kbd>+<kbd>−</kbd>), <b>Largeur</b> (ajuste à la largeur), <b>Présenter</b> en plein écran (<kbd>F5</kbd>).</li>
+<li><b>Sélection</b> (<kbd>Échap</kbd>) : lire, sélectionner du texte, déplacer une annotation.</li>
+<li><b>Signature</b> (<kbd>S</kbd>) : clique ou trace un cadre pour la placer. <b>Ma signature…</b> permet de la créer (souris, pavé tactile ou doigt, encre noire ou bleue) ou de la modifier. Elle est mémorisée dans ce navigateur.</li>
+<li>Pivoter la page à gauche ou à droite, supprimer la page. Pour changer l'<b>ordre des pages</b>, fais glisser leurs miniatures à gauche.</li>
+<li><b>Rechercher</b> un mot (<kbd>Ctrl</kbd>+<kbd>F</kbd>) : <kbd>Entrée</kbd> passe au résultat suivant, <kbd>Maj</kbd>+<kbd>Entrée</kbd> au précédent.</li>
+<li><b>Copier du texte</b> : sélectionne-le avec la souris ; un petit menu propose de le copier ou de le surligner.</li>
+<li>Un double-clic sur un onglet replie ou déplie le ruban.</li>
+<li><b>Annuler</b> et <b>Rétablir</b> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> et <kbd>Ctrl</kbd>+<kbd>Y</kbd>) : annotations, déplacements, pages pivotées ou supprimées.</li>
+</ul>
+<h3>Annoter</h3>
+<ul>
+<li><b>Surligner</b> (<kbd>H</kbd>) : sélectionne les mots à surligner. <b>Marqueur</b> (<kbd>M</kbd>) : surligneur libre, tu passes où tu veux (épaisseur et transparence réglables).</li>
+<li><b>Souligner</b> et <b>Barrer</b> le texte sélectionné.</li>
+<li><b>Stylo</b> (<kbd>D</kbd>) : dessin à main levée, avec Stylo, Feutre ou Crayon, épaisseur réglable, et des formes (ligne, flèche, rectangle, ellipse). <i>Maintiens <kbd>Maj</kbd> pour une ligne droite.</i></li>
+<li><b>Gomme</b> (<kbd>E</kbd>) : mode « Précise » (efface seulement la partie touchée d'un trait) ou « Élément » (efface l'élément entier). Boutons pour effacer tous les surlignages, tous les dessins ou toutes les annotations de la page (annulable).</li>
+</ul>
+<h3>Texte et pointeur</h3>
+<ul>
+<li><b>Texte</b> (<kbd>T</kbd>) : clique pour écrire, clique sur un texte pour le modifier. Police, taille, gras, italique, souligné, couleur.</li>
+<li><b>Laser</b> (<kbd>L</kbd>) et autres pointeurs (halo, point, anneau), taille et longueur de la traînée réglables : utile pour présenter.</li>
+</ul>
+<h3>Présenter</h3>
+<p><kbd>F5</kbd> ou le bouton « Présenter » affiche le PDF en plein écran, à partir de la page en cours.</p>
+<ul>
+<li>Page suivante : <kbd>→</kbd>, <kbd>Espace</kbd> ou un clic. Page précédente : <kbd>←</kbd> ou clic droit. Un numéro puis <kbd>Entrée</kbd> : aller directement à cette page.</li>
+<li>Pointeur laser <kbd>L</kbd>, stylo <kbd>P</kbd>, surligneur <kbd>H</kbd>, gomme <kbd>G</kbd> (clique sur un trait), tout effacer <kbd>E</kbd>.</li>
+<li>Projecteur qui éclaire une zone <kbd>S</kbd>, loupe ×2 <kbd>Z</kbd>, écran noir <kbd>B</kbd>, écran blanc <kbd>W</kbd>.</li>
+<li><kbd>?</kbd> affiche les raccourcis. <kbd>Échap</kbd> range l'outil, puis quitte.</li>
+<li>En quittant, « Ajouter au PDF » permet de garder ce que tu as écrit pendant la présentation.</li>
+</ul>
+<p class="astuce">Le bouton « Enregistrer » crée le PDF avec les annotations. Si une page est un document scanné, le texte ne se sélectionne pas : utilise le Marqueur, ou la reconnaissance de texte de l'Atelier PDF.</p>
+</section>
+
+<section id="atelier">
+<h2>Atelier PDF</h2>
+<p>Pour travailler sur les <b>pages</b> d'un ou plusieurs PDF (ou images) : elles s'affichent en vignettes, et les actions sont dans le panneau de droite.</p>
+<h3>Organiser les pages</h3>
+<ul>
+<li><b>Ajouter</b> (<kbd>Ctrl</kbd>+<kbd>O</kbd>) : des PDF ou des images. <b>Page blanche</b> insère une page vide. Un PDF protégé demande son mot de passe.</li>
+<li>Fais glisser les vignettes pour changer l'ordre. Double-clic : agrandir une page.</li>
+<li>Sélection : un clic, ou <b>Tout</b> (<kbd>Ctrl</kbd>+<kbd>A</kbd>), <b>Aucune</b> (<kbd>Échap</kbd>), <b>Impaires</b>, <b>Paires</b>.</li>
+<li>Sur la sélection : pivoter, <b>dupliquer</b> (<kbd>Ctrl</kbd>+<kbd>D</kbd>), <b>supprimer</b> (<kbd>Suppr</kbd>). Annuler <kbd>Ctrl</kbd>+<kbd>Z</kbd>, rétablir <kbd>Ctrl</kbd>+<kbd>Y</kbd>.</li>
+<li><b>Clic droit</b> sur une page : l'enregistrer seule en PDF, l'exporter en image, reconnaître son texte, la déplacer au début ou à la fin.</li>
+</ul>
+<h3>Enregistrer</h3>
+<ul>
+<li>Choisis <b>toutes les pages</b> ou seulement <b>la sélection</b>, puis <b>Enregistrer le PDF</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>), <b>Ouvrir dans le Lecteur PDF</b> ou <b>Imprimer</b>.</li>
+<li><b>Numéroter les pages</b> : position, présentation (1 / 12, Page 1…) et premier numéro.</li>
+<li><b>Ajouter un filigrane</b> : un texte en travers des pages, avec une opacité réglable.</li>
+</ul>
+<h3>Découper en plusieurs PDF</h3>
+<p>Un PDF par page, toutes les <i>n</i> pages, selon des plages (ex. 1-3, 4-6, 7) ou en revenant aux fichiers d'origine. Les PDF sont réunis dans un fichier .zip.</p>
+<h3>Convertir en images, et l'inverse</h3>
+<ul>
+<li><b>Convertir en images</b> : PNG ou JPEG, en trois qualités. Plusieurs images sont réunies dans un .zip.</li>
+<li><b>Photos et images → PDF</b> : ajoute tes photos, chacune devient une page (A4 avec marges, A4 sans marge, ou page à la taille de l'image).</li>
+</ul>
+<h3>Reconnaître le texte (OCR)</h3>
+<p>Pour un document scanné ou une photo : le texte devient sélectionnable. Tout se fait sur l'ordinateur, rien n'est envoyé. Tu peux corriger le texte reconnu, le copier, l'enregistrer en .txt ou l'ouvrir dans le traitement de texte.</p>
+<h3>Remplir un formulaire</h3>
+<p>La rubrique « Remplir le formulaire » apparaît si le PDF contient des champs. « Figer le formulaire rempli » empêche ensuite de modifier les réponses.</p>
+<h3>Compresser</h3>
+<p>Réduit le poids d'un PDF scanné ou riche en photos, avec trois niveaux. Chaque page devient une image allégée : le texte n'est alors plus sélectionnable, sauf si tu as lancé la reconnaissance du texte avant.</p>
+<p class="astuce">Pour fusionner deux PDF : « Ajouter » les deux, remets les pages dans l'ordre, puis « Enregistrer le PDF ».</p>
+</section>
+
+<section id="ppt">
+<h2>Lecteur PowerPoint</h2>
+<p>Ouvre les présentations PowerPoint (.pptx et formats proches) pour les afficher et les présenter, <b>sans modifier le fichier</b>.</p>
+<ul>
+<li><b>Ouvrir</b> (<kbd>Ctrl</kbd>+<kbd>O</kbd>), bouton Miniatures, <b>Notes</b> (notes de l'orateur), <b>Imprimer / PDF</b>.</li>
+<li><b>Présenter</b> depuis le début (<kbd>F5</kbd>) ou <b>Depuis celle-ci</b> (<kbd>Maj</kbd>+<kbd>F5</kbd>).</li>
+</ul>
+<h3>Pendant la présentation</h3>
+<ul>
+<li>Diapositive suivante : <kbd>→</kbd>, <kbd>Espace</kbd> ou un clic. Diapositive précédente : <kbd>←</kbd> ou clic droit. Un numéro puis <kbd>Entrée</kbd> : aller directement à cette diapositive.</li>
+<li>Pointeur laser <kbd>L</kbd>, stylo <kbd>P</kbd>, surligneur <kbd>H</kbd>, gomme <kbd>G</kbd> (clique sur un trait), tout effacer <kbd>E</kbd>.</li>
+<li>Projecteur qui éclaire une zone <kbd>S</kbd>, loupe ×2 <kbd>Z</kbd>, écran noir <kbd>B</kbd>, écran blanc <kbd>W</kbd>.</li>
+<li><kbd>?</kbd> affiche les raccourcis. <kbd>Échap</kbd> range l'outil, puis quitte.</li>
+<li>Les télécommandes de présentation fonctionnent directement.</li>
+</ul>
+<p class="attention">Le rendu peut différer légèrement de PowerPoint (polices, animations, effets). Les anciens fichiers <b>.ppt</b> ne s'ouvrent pas : il faut d'abord les réenregistrer en .pptx.</p>
+</section>
+
+<section id="media">
+<h2>Lecteur vidéo et audio</h2>
+<ul>
+<li><b>Ouvrir</b> (<kbd>Ctrl</kbd>+<kbd>O</kbd>) : un ou plusieurs fichiers vidéo ou audio ; <b>Liste</b> affiche la liste de lecture. Précédent <kbd>P</kbd>, suivant <kbd>N</kbd>, <b>Répéter</b> la liste.</li>
+<li>Lecture / pause : <kbd>Espace</kbd>. Reculer ou avancer de 10 s : <kbd>J</kbd> / <kbd>L</kbd>, de 5 s : <kbd>←</kbd> / <kbd>→</kbd>.</li>
+<li>Volume : <kbd>↑</kbd> / <kbd>↓</kbd>. Couper ou remettre le son : <kbd>M</kbd>.</li>
+<li><b>Vitesse</b> de 0,5× à 2× (touches <kbd>&lt;</kbd> et <kbd>&gt;</kbd>).</li>
+<li><b>Boucle A-B</b> : 1er clic = début, 2e clic = fin de la boucle, 3e clic = arrêt. Pratique pour répéter un passage.</li>
+<li><b>Sous-titres</b> : ajoute un fichier .srt ou .vtt.</li>
+<li><b>Capture</b> (<kbd>C</kbd>) : enregistre l'image affichée en PNG.</li>
+<li>Image dans l'image, plein écran (<kbd>F</kbd>).</li>
+</ul>
+</section>
+
+<section id="image">
+<h2>Éditeur d'images</h2>
+<ul>
+<li><b>Ouvrir</b> (<kbd>Ctrl</kbd>+<kbd>O</kbd>), <b>Nouveau</b> (image vierge : tailles prédéfinies, fond blanc, transparent ou noir), <b>Enregistrer</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>, en JPEG, PNG ou WebP, avec une qualité réglable), copier dans le presse-papiers (<kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>C</kbd>).</li>
+<li><b>Recadrer</b> (<kbd>C</kbd>), <b>Flouter</b> ou pixeliser une zone (<kbd>B</kbd>) : visages, noms…</li>
+<li>Annoter : crayon (<kbd>P</kbd>), surligneur (<kbd>H</kbd>), flèche (<kbd>A</kbd>), trait (<kbd>L</kbd>), rectangle (<kbd>R</kbd>), ellipse (<kbd>O</kbd>), texte (<kbd>T</kbd>), pastilles numérotées 1, 2, 3… (<kbd>N</kbd>). <kbd>Maj</kbd> donne un angle droit, un carré ou un cercle. <b>Sélection</b> (<kbd>V</kbd>) pour déplacer, modifier ou supprimer une annotation.</li>
+<li>Pivoter, retourner horizontalement ou verticalement, <b>Taille</b> : en pixels ou en pourcentage, en gardant les proportions.</li>
+<li><b>Réglages</b> : luminosité, contraste, saturation, chaleur, netteté, et des filtres (noir et blanc, sépia, négatif, <b>document scanné</b> pour une photo de page).</li>
+<li>Annuler <kbd>Ctrl</kbd>+<kbd>Z</kbd>, rétablir <kbd>Ctrl</kbd>+<kbd>Y</kbd>. Les flèches du clavier déplacent finement l'annotation sélectionnée ; <kbd>Suppr</kbd> la supprime.</li>
+<li>Zoom : <kbd>Ctrl</kbd>+<kbd>+</kbd>, <kbd>Ctrl</kbd>+<kbd>−</kbd>, <kbd>Ctrl</kbd>+<kbd>0</kbd> (ajuster à la fenêtre), <kbd>Ctrl</kbd>+<kbd>1</kbd> (taille réelle). Barre d'espace maintenue : se déplacer dans l'image.</li>
+</ul>
+<p class="attention">Les photos d'iPhone au format HEIC ne s'ouvrent pas : il faut d'abord les convertir en JPEG.</p>
+<p class="astuce">Pour masquer un nom ou un visage avant de diffuser une image : « Flouter ».</p>
+</section>
+
+
+
+
+
+
+
+
+
+<section id="schema">
+<h2>Schémas et cartes mentales</h2>
+<h3>Carte mentale</h3>
+<ul>
+<li><b>Commencer une carte mentale</b> : écris le sujet directement dans la case, puis ajoute tes idées au clavier.</li>
+<li><kbd>Entrée</kbd> valide. Sur une case sélectionnée, <kbd>Tab</kbd> (« + Sous-idée ») ajoute une idée qui en dépend et <kbd>Entrée</kbd> (« + Même niveau ») une idée à côté. Un clic sur un <b>point bleu</b> ajoute aussi une sous-idée. <kbd>Maj</kbd>+<kbd>Entrée</kbd> va à la ligne, <kbd>Échap</kbd> annule.</li>
+<li><b>À partir d'une liste…</b> : écris ou colle ton plan, une idée par ligne. La première ligne est le sujet. Décale avec <kbd>Tab</kbd> (<kbd>Maj</kbd>+<kbd>Tab</kbd> pour revenir) ; les tirets et les numéros (I., 1., 1.1, a) sont aussi compris. L'aperçu se met à jour pendant que tu écris. Si un schéma est ouvert, il reste dans « Mes schémas ».</li>
+<li><b>En étoile</b> (sujet au centre, branches des deux côtés) ou <b>En arbre</b> (sujet à gauche) : la carte garde ce rangement quand tu ajoutes des idées. Si tu déplaces une case à la main, sa branche la suit et le rangement devient libre : plus rien ne bouge tout seul.</li>
+<li>Chaque branche a sa <b>couleur</b>. Pour la changer, sélectionne une case et choisis une couleur ; décoche « Pour toute la branche » pour ne changer que cette case.</li>
+<li><b>Supprimer</b> une case retire aussi les idées qui en dépendent. ↶ les fait revenir.</li>
+<li>Une carte faite avant cette mise à jour s'ouvre comme avant. « En étoile » ou « En arbre » lui donne la nouvelle présentation.</li>
+</ul>
+<h3>Schéma libre</h3>
+<ul>
+<li><b>Ajouter une forme</b> : rectangle, arrondi, ellipse, losange, texte seul, bulle. Un double-clic sur le fond en crée une.</li>
+<li><b>Points bleus</b> : sélectionne une forme pour les afficher. Un <b>clic</b> crée une nouvelle forme de ce côté, reliée par une flèche. <b>Glisse</b> un point vers une autre forme pour relier les deux, ou vers un endroit vide pour y créer une forme reliée. Un double-clic sur une flèche permet d'écrire dessus. Clique sur une flèche pour afficher le menu « Flèche » (simple, double, trait, pointillés).</li>
+</ul>
+<h3>Présentation</h3>
+<ul>
+<li><b>Modifier le texte</b> : double-clic sur la case (ou <kbd>F2</kbd>). Les textes longs vont à la ligne tout seuls ; le menu Étroit / Moyen / Large règle la largeur.</li>
+<li>Taille du texte A− / A+, gras <b>G</b>, couleur de fond.</li>
+<li><b>Pictogramme ou image…</b> : cherche un pictogramme par mot (gants, bruit, repas…) ou choisis une image. Tu peux aussi coller une image avec <kbd>Ctrl</kbd>+<kbd>V</kbd> sur la case sélectionnée.</li>
+<li>La vue suit ce que tu écris. <b>Tout voir</b>, en bas à droite, affiche le schéma entier ; − et + ou la molette changent le zoom ; clic-glisser sur le fond déplace la vue.</li>
+<li><b>↶ ↷</b>, à côté du titre, annulent et rétablissent (<kbd>Ctrl</kbd>+<kbd>Z</kbd> et <kbd>Ctrl</kbd>+<kbd>Y</kbd>).</li>
+</ul>
+<h3>Utiliser le schéma</h3>
+<ul>
+<li><b>Image PNG</b>, <b>Vers le traitement de texte</b> (le schéma est inséré avec un texte alternatif) ou <b>Imprimer / PDF</b>.</li>
+<li>Chaque schéma est conservé automatiquement dans <b>Mes schémas</b>. <b>Enregistrer</b> crée en plus un fichier <code>.schema.json</code> (à rouvrir avec « Ouvrir… »).</li>
+</ul>
+</section>
+
+
+
+<section id="sauvegarde">
+<h2>Sauvegarde</h2>
+<p>Tes schémas et le brouillon du traitement de texte sont gardés <b>dans le navigateur</b> de cet ordinateur. Si le navigateur est réinitialisé ou si tu changes d'ordinateur, ils sont perdus.</p>
+<ul>
+<li>Sur la page d'accueil, <b>Tout sauvegarder</b> réunit tout dans <b>un seul fichier</b>, à garder sur une clé USB ou dans tes documents.</li>
+<li><b>Restaurer une sauvegarde</b> recharge ce fichier. Ce qui se trouve sur l'ordinateur est alors <b>remplacé</b>.</li>
+<li>Les polices que tu as ajoutées ne sont pas dans la sauvegarde.</li>
+</ul>
+</section>
+
+<section id="faq">
+<h2>Questions fréquentes</h2>
+<h3>Comment créer un PDF à partir d'un document ?</h3>
+<p>Dans le traitement de texte : <b>Imprimer / PDF</b> (<kbd>Ctrl</kbd>+<kbd>P</kbd>), puis choisis « Enregistrer au format PDF » comme destination.</p>
+<h3>Mon fichier .docx ne ressemble pas exactement à ce que je vois dans Word.</h3>
+<p>C'est normal : la mise en page à l'écran est calculée par le navigateur. Le contenu, les styles et les tableaux sont conservés, mais les sauts de ligne et de page peuvent différer légèrement.</p>
+<h3>Comment mettre à jour la Boîte à outils ?</h3>
+<p>La nouvelle version s'applique à la <b>deuxième ouverture</b> avec une connexion Internet : ferme l'application, rouvre-la, ferme-la, rouvre-la.</p>
+<h3>Où sont gardés mes travaux ?</h3>
+<p>Dans le navigateur de cet ordinateur (pas dans un fichier). Voir « Retrouver ses schémas » et « Sauvegarde ».</p>
+<h3>Comment reprendre mes travaux sur un autre ordinateur ?</h3>
+<p>Fais <b>Tout sauvegarder</b> sur le premier, copie le fichier sur une clé USB, puis <b>Restaurer une sauvegarde</b> sur le second. Ce qui s'y trouvait est remplacé.</p>
+<h3>J'ai supprimé quelque chose par erreur.</h3>
+<p>Utilise <b>↶</b> ou <kbd>Ctrl</kbd>+<kbd>Z</kbd> tout de suite. L'historique repart de zéro quand tu ouvres un autre document ou que tu recharges la page.</p>
+<h3>Je ne vois pas une fonction décrite ici.</h3>
+<p>L'aide est mise à jour à la main : elle peut avoir un peu de retard sur la dernière version, ou ta version de la Boîte à outils n'est pas encore à jour (voir ci-dessus).</p>
+</section>
+
+
+
+<div id="none">Aucun résultat. Essaie un autre mot (ex. « surligner », « compétences », « imprimer »).</div>
+<footer>Aide de la Boîte à outils – version élèves · mise à jour le 26 décembre 2026</footer>
+</main></div>
+<script>
+const q = document.getElementById("q"), secs = [...document.querySelectorAll("main section")], links = [...document.querySelectorAll("nav a")];
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// sous-rubriques (titres <h3>) ajoutées toutes seules au sommaire, sous la rubrique affichée
+const subs = {};
+secs.forEach(s => { const h = [...s.querySelectorAll("h3")], a = links.find(l => l.getAttribute("href") === "#" + s.id); if (!a || h.length < 2 || s.id === "faq") return;
+  const d = document.createElement("div"); d.className = "sub"; h.forEach((x, i) => { x.id = s.id + "-" + (i + 1); x.style.scrollMarginTop = "76px"; const l = document.createElement("a"); l.href = "#" + x.id; l.textContent = x.textContent; d.append(l); }); a.after(d); subs[s.id] = d; });
+let curSec = "";
+function spy() { let c = secs[0]; for (const s of secs) if (!s.classList.contains("hide") && s.getBoundingClientRect().top < 140) c = s; if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { const h = document.getElementById(location.hash.slice(1)), t = h && h.closest("main section"); if (t && t.getBoundingClientRect().top < innerHeight) c = t; }
+  if (c.id === curSec) return; curSec = c.id; links.forEach(l => l.classList.toggle("on", l.getAttribute("href") === "#" + c.id)); for (const k in subs) subs[k].classList.toggle("on", k === c.id);
+  const l = links.find(l => l.classList.contains("on")), n = document.querySelector("nav"); if (l && getComputedStyle(n).position === "sticky") { const t = l.offsetTop - n.offsetTop; if (t < n.scrollTop || t > n.scrollTop + n.clientHeight - 160) n.scrollTop = t - 60; } }
+addEventListener("scroll", spy, {passive: true}); addEventListener("hashchange", spy);
+const orig = secs.map(s => s.innerHTML);
+spy();
+function unmark(s, i) { s.innerHTML = orig[i]; }
+q.addEventListener("input", () => {
+  const t = norm(q.value.trim()); let n = 0;
+  secs.forEach((s, i) => {
+    unmark(s, i);
+    if (!t) { s.classList.remove("hide"); return; }
+    const hit = norm(s.textContent).includes(t);
+    s.classList.toggle("hide", !hit); if (hit) n++;
+    if (hit && t.length > 1) {
+      const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+      for (const nd of nodes) { const nt = norm(nd.nodeValue), k = nt.indexOf(t); if (k < 0 || !nd.parentNode || /^(SCRIPT|STYLE)$/.test(nd.parentNode.tagName)) continue;
+        const r = document.createRange(); r.setStart(nd, k); r.setEnd(nd, k + t.length); const m = document.createElement("mark"); r.surroundContents(m); }
+    }
+  });
+  links.forEach(a => { const id = a.getAttribute("href").slice(1), s = document.getElementById(id); a.classList.toggle("hide", !!t && s && s.classList.contains("hide")); });
+  document.getElementById("none").style.display = t && !n ? "block" : "none";
+  document.getElementById("count").textContent = t ? (n ? n + " rubrique(s)" : "") : "";
+});
+</script></body></html>
