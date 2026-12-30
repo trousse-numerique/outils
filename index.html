@@ -20,14 +20,17 @@ button,input{font:inherit;color:inherit}
 #bPlus{flex:none;width:34px;height:34px;margin:0 auto 2px 4px;align-self:center;border:0;border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-size:21px;line-height:1;cursor:pointer}#bPlus:hover,#bPlus[aria-expanded=true]{background:rgba(255,255,255,.24)}#bPlus:focus-visible{outline:2px solid #93b4ff}
 #plusM{position:fixed;z-index:60;background:#fff;color:#1d2433;border:1px solid #d5dae3;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:6px;min-width:250px;max-height:calc(100vh - 70px);overflow:auto}#plusM[hidden]{display:none}#plusM button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;font-size:15px;text-align:left;padding:8px 10px;border-radius:8px;cursor:pointer;color:inherit}#plusM button:hover,#plusM button:focus-visible{background:#eef2f9;outline:none}#plusM i{width:10px;height:10px;border-radius:50%;flex:none}#plusM span{flex:1}#plusM small{color:#5b6374}
 #tabs::-webkit-scrollbar{display:none}
-.tab{display:flex;align-items:center;gap:7px;height:38px;padding:0 8px 0 12px;border-radius:9px 9px 0 0;background:rgba(255,255,255,.08);color:#cfd6e6;cursor:pointer;max-width:240px;min-width:0;flex:none;user-select:none}
+.tab{display:flex;align-items:center;gap:7px;height:38px;padding:0 8px 0 12px;border-radius:9px 9px 0 0;background:rgba(255,255,255,.08);color:#cfd6e6;cursor:pointer;max-width:240px;min-width:92px;flex:0 1 auto;user-select:none}
 .tab:hover{background:rgba(255,255,255,.14)}
 .tab.on{background:var(--bg);color:var(--ink)}
 .tab .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .tab .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab .x{border:0;background:none;width:22px;height:22px;border-radius:6px;cursor:pointer;color:inherit;opacity:.7;flex:none;line-height:1}
 .tab .x:hover{background:rgba(127,127,127,.25);opacity:1}
-.tab.home{padding:0 14px}
+.tab.home{padding:0 14px;min-width:0;flex:none;position:sticky;left:0;z-index:2;background:#323a4c}.tab.home:hover{background:#414a5e}.tab.home.on{background:var(--bg)}
+.tab .t{flex:1 1 auto;min-width:0}.tab .n{flex:none;margin-left:-3px}.tab.on{min-width:130px}
+/* beaucoup d'onglets : la croix reste sur l'onglet affiché et au survol, le nom de l'application se réduit à son icône */
+body.serre .tab{gap:5px;padding:0 6px 0 9px}body.serre .tab.home{padding:0 14px}body.serre .tab:not(.on):not(:hover) .x{display:none}body.serre #brand span{display:none}
 .tab.home svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #views{position:relative;height:calc(100% - 44px)}
 .view{position:absolute;inset:0;display:none}
@@ -111,7 +114,7 @@ body.dragover #home .panel{outline:3px solid var(--accent);outline-offset:-3px}
 </head>
 <body>
 <header id="top">
-  <div id="brand"><svg viewBox="0 0 24 24"><path d="M3 9h18v10H3zM8 9V6a1 1 0 011-1h6a1 1 0 011 1v3M3 13h18M10 13v2h4v-2"/></svg>Boîte à outils – version élèves</div>
+  <div id="brand"><svg viewBox="0 0 24 24"><path d="M3 9h18v10H3zM8 9V6a1 1 0 011-1h6a1 1 0 011 1v3M3 13h18M10 13v2h4v-2"/></svg><span>Boîte à outils – version élèves</span></div>
   <div id="tabs"></div>
   <button id="bPlus" title="Ouvrir un outil dans un nouvel onglet" aria-label="Nouvel onglet" aria-haspopup="menu" aria-expanded="false">+</button>
   <button id="bSplit" title="Afficher deux documents côte à côte">⫼ Côte à côte</button>
@@ -213,7 +216,7 @@ let active = "home", tabSeq = 1;
 function renderTabs() {
   const box = $("#tabs");
   { const b = $("#bSplit"); if (b) { b.style.display = tabs.length >= 2 ? "block" : "none"; b.classList.toggle("on", !!split); b.textContent = split ? "✕ Fin du côte à côte" : "⫼ Côte à côte"; } }
-  box.innerHTML = "";
+  const sl = box.scrollLeft; box.innerHTML = "";
   const h = document.createElement("div");
   h.className = "tab home" + (active === "home" ? " on" : "");
   h.title = "Accueil";
@@ -225,14 +228,22 @@ function renderTabs() {
     const el = document.createElement("div"), k = seen[t.title] = (seen[t.title] || 0) + 1, name = t.title + (k > 1 ? ` (${k})` : "");
     el.className = "tab" + (active === t.id ? " on" : "") + (split && split.includes(t.id) ? " pair" : "");
     el.title = name;
-    el.innerHTML = `<span class="dot" style="background:${t.tool.color}"></span><span class="t"></span><button class="x" title="Fermer">✕</button>`;
-    el.querySelector(".t").textContent = name;
+    el.innerHTML = `<span class="dot" style="background:${t.tool.color}"></span><span class="t"></span>${k > 1 ? `<span class="n">(${k})</span>` : ""}<button class="x" title="Fermer">✕</button>`;
+    el.querySelector(".t").textContent = t.title;
     el.onclick = e => { if (e.target.classList.contains("x")) closeTab(t); else show(t.id); };
     el.onauxclick = e => { if (e.button === 1) closeTab(t); };
     box.append(el);
   }
-  const on = box.querySelector(".tab.on"); if (on && box.scrollWidth > box.clientWidth) on.scrollIntoView({block: "nearest", inline: "nearest"});
+  box.scrollLeft = sl; fitTabs();
 }
+// resserre les onglets quand la place manque, puis garde l'onglet affiché visible à côté du bouton d'accueil
+function fitTabs() {
+  const box = $("#tabs"), on = box.querySelector(".tab.on:not(.home)"), L = [...box.querySelectorAll(".tab:not(.home)")]; document.body.classList.remove("serre");
+  if (L.some(e => e.offsetWidth < 125 && e.querySelector(".t").scrollWidth > e.querySelector(".t").clientWidth) || box.scrollWidth > box.clientWidth + 1) document.body.classList.add("serre");
+  if (on && box.scrollWidth > box.clientWidth + 1) { const h = box.firstElementChild.offsetWidth + 6, a = on.offsetLeft - box.offsetLeft, z = a + on.offsetWidth; if (a - h < box.scrollLeft) box.scrollLeft = a - h; else if (z > box.scrollLeft + box.clientWidth) box.scrollLeft = z - box.clientWidth; }
+}
+window.addEventListener("resize", () => fitTabs());
+$("#tabs").addEventListener("wheel", e => { if (!e.deltaX && e.deltaY) { $("#tabs").scrollLeft += e.deltaY; e.preventDefault(); } }, {passive: false});
 /* ---------- bouton « + » : ouvrir un outil sans repasser par l'accueil ---------- */
 const plus = $("#bPlus"), plusM = $("#plusM");
 function plusShut(back) { if (plusM.hidden) return; plusM.hidden = true; plus.setAttribute("aria-expanded", "false"); if (back) plus.focus(); }
